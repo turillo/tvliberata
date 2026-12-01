@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TV Liberata</title>
+<meta name="description" content="Una Home pulita per Fire TV e Android TV: niente pubblicità, niente tracciamento, niente account. Gratis.">
+<meta property="og:title" content="TV Liberata">
+<meta property="og:description" content="La tua TV, finalmente libera. Niente pubblicità, niente tracciamento, gratis.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://turillo.github.io/tvliberata/">
+<meta property="og:image" content="https://turillo.github.io/tvliberata/img/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://turillo.github.io/tvliberata/">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#120d0b; --bg2:#1b1411; --card:#211915; --line:#3a2c25;
+  --fg:#f6eee9; --mute:#b5a59c; --dim:#7f6f66;
+  --or:#ff7a45; --or2:#ffa47a; --ok:#5fe08a; --no:#ff5d5d;
+  --r:18px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--or2)}
+.w{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:800;letter-spacing:-.02em}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.kick{font:600 13px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.lead{color:var(--mute);font-size:19px;max-width:62ch}
+section{padding-block:96px}
+.head{display:grid;gap:14px;margin-bottom:44px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:800;font-size:19px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand small{font:400 11px "JetBrains Mono",monospace;color:var(--dim);margin-left:2px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{color:var(--mute);text-decoration:none;font-size:15px}
+nav ul a:hover{color:var(--fg)}
+@media(max-width:640px){nav ul li:not(:last-child){display:none}}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;border:1px solid var(--line);color:var(--fg);background:var(--card);transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--or)}
+.btn.p{background:var(--or);border-color:var(--or);color:#1b0d06}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding-block:72px 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:620px;background:radial-gradient(closest-side,rgba(255,122,69,.22),transparent);pointer-events:none}
+.hero .w{position:relative;display:grid;gap:26px}
+.hero h1{font-size:clamp(44px,8vw,92px);font-weight:800;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--or)}
+.prompt{font:400 14px "JetBrains Mono",monospace;color:var(--ok)}
+.prompt b{color:var(--dim);font-weight:400}
+.tv{margin-top:34px;border-radius:22px;padding:10px;background:linear-gradient(#2a201b,#17110e);border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(255,122,69,.35)}
+.tv img{border-radius:14px;width:100%}
+.note{font-size:14px;color:var(--dim)}
+
+/* zero counters */
+.zeri{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:56px}
+.zeri div{background:var(--bg2);padding:26px 18px;text-align:center}
+.zeri b{display:block;font:600 54px/1 "JetBrains Mono",monospace;color:var(--or)}
+.zeri span{color:var(--mute);font-size:15px}
+@media(max-width:720px){.zeri{grid-template-columns:repeat(2,1fr)}}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.card .t{padding:22px 24px 26px;display:grid;gap:8px}
+.card p{color:var(--mute);font-size:16px}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.ico{width:44px;height:44px;border-radius:12px;background:rgba(255,122,69,.14);color:var(--or);display:grid;place-items:center}
+.ico svg{width:24px;height:24px}
+.card.plain .t{padding:26px}
+@media(max-width:860px){.c6,.c4,.c8{grid-column:span 12}}
+
+/* phone */
+.tel{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
+.phones{display:flex;gap:14px;justify-content:center}
+.phones img{width:31%;border-radius:22px;border:6px solid #2a201b;box-shadow:0 20px 50px -20px #000}
+.phones img:nth-child(2){transform:translateY(-26px)}
+@media(max-width:860px){.tel{grid-template-columns:1fr}}
+
+/* compat */
+.compat{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:16px;align-content:start}
+.box ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.box li{display:flex;gap:12px;align-items:flex-start}
+.box li i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 13px "JetBrains Mono",monospace;font-style:normal}
+.si i{background:rgba(95,224,138,.15);color:var(--ok)}
+.no i{background:rgba(255,93,93,.15);color:var(--no)}
+.box li small{display:block;color:var(--dim);font-size:14px}
+@media(max-width:720px){.compat{grid-template-columns:1fr}}
+
+/* install */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.way{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.way.best{border-color:var(--or);background:linear-gradient(160deg,rgba(255,122,69,.12),var(--card) 55%)}
+.tag{align-self:flex-start;font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--or);color:#1b0d06}
+.way ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.way li{counter-increment:s;display:block;padding-left:40px;position:relative;color:var(--mute);font-size:16px}
+.way li::before{position:absolute;left:0;top:0;width:28px;content:counter(s);font:600 13px/28px "JetBrains Mono",monospace;text-align:center;border-radius:8px;background:var(--bg2);color:var(--or);height:28px}
+.way .btn{margin-top:auto;justify-content:center}
+.code{font:600 15px "JetBrains Mono",monospace;color:var(--fg);background:var(--bg2);padding:2px 8px;border-radius:6px}
+@media(max-width:900px){.ways{grid-template-columns:1fr}}
+
+/* terminal */
+.term{background:#0b0f0b;border:1px solid #1f2a1f;border-radius:var(--r);overflow:hidden;font:400 14px/1.75 "JetBrains Mono",monospace;color:var(--ok)}
+.term .bar{display:flex;gap:7px;padding:12px 16px;background:#121812;border-bottom:1px solid #1f2a1f}
+.term .bar span{width:11px;height:11px;border-radius:50%;background:#2c3a2c}
+.term pre{margin:0;padding:20px 22px;overflow-x:auto;white-space:pre}
+.term .d{color:#4e7a5a}
+@media(max-width:480px){.term{font-size:11.5px}.term pre{padding:16px 14px}}
+
+/* undo */
+.undo{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+@media(max-width:860px){.undo{grid-template-columns:1fr}}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;color:var(--mute)}
+.checks li::before{content:"✓  ";color:var(--ok);font-family:"JetBrains Mono",monospace}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:820px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 22px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 22px/1 "JetBrains Mono",monospace;color:var(--or)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:20px}
+
+/* cta + footer */
+.cta{text-align:center;display:grid;gap:22px;justify-items:center;background:radial-gradient(closest-side,rgba(255,122,69,.16),transparent);padding-block:110px}
+footer{border-top:1px solid var(--line);padding-block:40px;color:var(--dim);font-size:14px}
+footer .w{display:grid;gap:14px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer a{color:var(--mute)}
+.sig{font-family:"JetBrains Mono",monospace;color:var(--or)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="w">
+    <a class="brand" href="#"><img src="img/logo.png" alt="">TV Liberata<small>by Syntax</small></a>
+    <ul>
+      <li><a href="#funzioni">Funzioni</a></li>
+      <li><a href="#compatibili">Compatibili</a></li>
+      <li><a href="#domande">Domande</a></li>
+      <li><a href="#installa" class="btn p" style="padding:8px 16px;font-size:14px">Installa</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="w">
+    <p class="prompt"><b>C:\&gt;</b> configura-tv-liberata <b>· fatto ✓</b></p>
+    <h1>La tua TV,<br><em>finalmente libera.</em></h1>
+    <p class="lead">Una Home pulita e bella per Fire TV e Android TV. Via la pubblicità, via il tracciamento, via le app che non hai chiesto. Restano le tue app, belle foto e l'ora giusta.</p>
+    <div class="btns">
+      <a class="btn p" href="#installa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        Installala gratis</a>
+      <a class="btn" href="#funzioni">Guarda cosa fa</a>
+    </div>
+    <div class="tv"><img src="img/hero.webp" width="1600" height="667" alt="La Home di TV Liberata: orologio, meteo e una foto aerea di un bosco in autunno"></div>
+    <p class="note">Schermata reale. Gratis, senza account, senza pubblicità. Per sempre.</p>
+
+    <div class="zeri">
+      <div><b>0</b><span>pubblicità</span></div>
+      <div><b>0</b><span>tracciamento</span></div>
+      <div><b>0</b><span>account da creare</span></div>
+      <div><b>0 €</b><span>da pagare</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="funzioni">
+  <div class="w">
+    <div class="head">
+      <p class="kick">Cosa fa</p>
+      <h2>Tutto quello che serve.<br>Niente di quello che disturba.</h2>
+      <p class="lead">Accendi la TV e trovi le tue app, non le vetrine di qualcun altro.</p>
+    </div>
+    <div class="feat">
+      <article class="card c8">
+        <img src="img/wallpaper.webp" loading="lazy" alt="Griglia degli sfondi con foto da Unsplash, Wikimedia e Bing">
+        <div class="t"><h3>Sfondi che cambiano da soli</h3><p>Paesaggi, città e montagne da Unsplash, Wikimedia e Bing. Scegli tu quali tenere e ogni quanto cambiare.</p></div>
+      </article>
+      <article class="card plain c4">
+        <div class="t">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Filtro anti-pubblicità</h3>
+          <p>Un filtro DNS sulla TV blocca banner e tracciatori prima che arrivino. Funziona anche dentro le altre app.</p>
+        </div>
+      </article>
+      <article class="card plain c4">
+        <div class="t">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M9 9l6 4M15 9l-6 4"/></svg></div>
+          <h3>Pulizia gentile</h3>
+          <p>Le app di sistema che non servono vengono <b>spente</b>, mai cancellate. Si riaccendono quando vuoi.</p>
+        </div>
+      </article>
+      <article class="card c8">
+        <img src="img/screensaver.webp" loading="lazy" alt="Impostazioni dello screensaver: Aerial Views, orologio, foto preferite">
+        <div class="t"><h3>Screensaver da cartolina</h3><p>Riprese aeree, orologio elegante o le tue foto preferite. Parte da solo dopo il tempo che scegli.</p></div>
+      </article>
+      <article class="card c6">
+        <img src="img/impostazioni.webp" loading="lazy" alt="Impostazioni di TV Liberata: Wallpaper, Screensaver, App, News, Temi, Sistema">
+        <div class="t"><h3>Impostazioni chiare</h3><p>Sei riquadri, parole semplici, tutto col telecomando. Temi e colori a scelta, si aggiorna da sola.</p></div>
+      </article>
+      <article class="card plain c6">
+        <div class="t">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="m15 16 2 2 4-4"/></svg></div>
+          <h3>Le tue app, in ordine</h3>
+          <p>Metti in prima fila quelle che usi davvero, nascondi quelle che non ti servono e scegli il tema e il colore della Home. Il tasto Home del telecomando riporta sempre qui.</p>
+        </div>
+      </article>
+      <article class="card plain c4">
+        <div class="t">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg></div>
+          <h3>Spegni davvero</h3><p>Un tasto per spegnere la TV dalla Home, senza menu nascosti.</p>
+        </div>
+      </article>
+      <article class="card plain c4">
+        <div class="t">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+          <h3>Meteo e notizie</h3><p>Il tempo di oggi e le ultime notizie in una riga discreta. Se non ti servono, le togli.</p>
+        </div>
+      </article>
+      <article class="card plain c4">
+        <div class="t">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></div>
+          <h3>Catalogo di app libere</h3><p>VLC, SmartTube, RetroArch, Moonlight e altre app scelte, installabili in un attimo dalla TV.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="w tel">
+    <div class="head" style="margin:0">
+      <p class="kick">Dal telefono</p>
+      <h2>Il computer non serve più.</h2>
+      <p class="lead">L'app <b>TV Liberata · Telefono</b> trova la TV sulla tua Wi-Fi, ti mostra cosa farà prima di toccare qualcosa e la configura da sola. Poi resta come telecomando, con tastiera per scrivere sulla TV.</p>
+      <ul class="checks">
+        <li>Piano chiaro, togli la spunta a quello che vuoi tenere</li>
+        <li>Avanzamento passo per passo</li>
+        <li>Telecomando e tastiera</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <img src="img/tel-03-piano.webp" alt="Il piano: cosa farò su questa TV">
+      <img src="img/tel-05-lavoro.webp" alt="Configurazione completata, tutto a posto">
+      <img src="img/tel-07-telecomando.webp" alt="Telecomando con tastiera">
+    </div>
+  </div>
+</section>
+
+<section id="compatibili">
+  <div class="w">
+    <div class="head">
+      <p class="kick">Compatibilità</p>
+      <h2>Va sulla tua TV?</h2>
+      <p class="lead">Quasi certamente sì, se è una chiavetta Fire TV o una TV con Android degli ultimi anni.</p>
+    </div>
+    <div class="compat">
+      <div class="box si">
+        <h3>Funziona</h3>
+        <ul>
+          <li><i>✓</i><div>Fire TV con Fire OS 7 o più recente<small>Fire TV Stick Lite, Stick 3ª gen., 4K, Cube</small></div></li>
+          <li><i>✓</i><div>Android TV e Google TV, Android 8 o più recente<small>Sony BRAVIA, Philips, TCL, Xiaomi, chiavette Google TV</small></div></li>
+          <li><i>✓</i><div>Box Android TV certificati<small>con debug ADB attivabile</small></div></li>
+        </ul>
+      </div>
+      <div class="box no">
+        <h3>Non funziona</h3>
+        <ul>
+          <li><i>✕</i><div>Fire TV Stick 2ª gen. e più vecchie<small>Fire OS 5: troppo datate</small></div></li>
+          <li><i>✕</i><div>Nuove Fire TV con Vega OS<small>non sono più Android</small></div></li>
+          <li><i>✕</i><div>TV Samsung (Tizen) e LG (webOS)<small>sistemi diversi da Android</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="installa" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="w">
+    <div class="head">
+      <p class="kick">Installa</p>
+      <h2>Tre strade, pochi minuti.</h2>
+      <p class="lead">Prima, sulla TV: <b>Impostazioni › Opzioni sviluppatore › Debug ADB</b> (su Android TV: <b>Debug USB</b>) <b>attivo</b>. Poi scegli la strada più comoda.</p>
+    </div>
+    <div class="ways">
+      <div class="way best">
+        <span class="tag">Consigliata</span>
+        <h3>Con il PC Windows</h3>
+        <ol>
+          <li>Scarica lo zip e scompattalo</li>
+          <li>Doppio clic su <span class="code">Configura-TV-Liberata.bat</span></li>
+          <li>Scegli la TV: il resto va da solo</li>
+        </ol>
+        <a class="btn p" href="https://tinyurl.com/Tv-liberata-pc">Scarica il programma per PC</a>
+      </div>
+      <div class="way">
+        <h3>Con il telefono Android</h3>
+        <ol>
+          <li>Scarica l'app sul telefono</li>
+          <li>Consenti l'installazione dal browser</li>
+          <li>Apri l'app: trova la TV e fa tutto</li>
+        </ol>
+        <a class="btn" href="https://tinyurl.com/tvliberata-telefono">Scarica l'app telefono</a>
+      </div>
+      <div class="way">
+        <h3>Solo con la TV</h3>
+        <ol>
+          <li>Installa <b>Downloader</b> dallo store della TV</li>
+          <li>Scrivi il codice <span class="code">8520002</span></li>
+          <li>Installa e imposta TV Liberata come Home</li>
+        </ol>
+        <a class="btn" href="https://github.com/turillo/tv-liberata-pubblico#readme">Guida passo passo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w undo">
+    <div class="head" style="margin:0">
+      <p class="kick">Si torna indietro</p>
+      <h2>Ci ripensi? Un tasto e torna tutto come prima.</h2>
+      <p class="lead">Prima di toccare qualunque cosa viene salvato un backup. <b>Annulla tutto</b> riaccende le app spente, rimette la Home originale e toglie il filtro.</p>
+      <ul class="checks">
+        <li>Backup prima di ogni modifica</li>
+        <li>Modalità prova: guarda cosa farebbe, senza cambiare nulla</li>
+        <li>Nessun componente vitale viene toccato</li>
+      </ul>
+    </div>
+    <div class="term" aria-label="Esempio del programma per PC">
+      <div class="bar"><span></span><span></span><span></span></div>
+<pre><span class="d">  CONFIGURA TV LIBERATA            by Syntax</span>
+
+  [✓] Backup
+  [✓] TV Liberata
+  [✓] Pulizia  <span class="d">12 app spente, 0 cancellate</span>
+  [✓] Permessi
+  [✓] TV Liberata come Home
+  [✓] Screensaver e filtro DNS
+  [✓] Riavvio e verifica
+
+  ████████████████████████ 100%
+  TUTTO A POSTO.</pre>
+    </div>
+  </div>
+</section>
+
+<section id="domande" style="padding-top:20px">
+  <div class="w">
+    <div class="head">
+      <p class="kick">Domande</p>
+      <h2>Le cose che ci chiedono.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>È davvero gratis?</summary><p>Sì. Nessun abbonamento, nessuna versione "pro", nessuna pubblicità. È un progetto personale, fatto per amici e famiglia, e condiviso.</p></details>
+      <details><summary>Posso rompere la TV?</summary><p>No. Non si installano sistemi diversi e non si cancella nulla di sistema: le app vengono solo spente. Con "Annulla tutto" la TV torna com'era.</p></details>
+      <details><summary>Netflix, Prime Video, RaiPlay funzionano?</summary><p>Sì, tutte le tue app restano dove sono e funzionano come prima. TV Liberata cambia solo la schermata Home.</p></details>
+      <details><summary>E quando la TV si aggiorna?</summary><p>TV Liberata si aggiorna da sola. Se un aggiornamento della TV riaccende qualcosa, il programma per PC o l'app telefono lo rimettono a posto con "Controlla dopo un aggiornamento".</p></details>
+      <details><summary>Cosa sapete di me?</summary><p>Niente. Nessun account e nessuna statistica. All'installazione puoi scegliere di mandare una "cartolina" (solo il nome che dai alla TV, il modello e la versione) per far sapere a Syntax che la usi. Se dici no, non parte nulla.</p></details>
+      <details><summary>Perché serve il debug ADB?</summary><p>È la porta di servizio di Android: permette al PC o al telefono di configurare la TV una volta sola. Usala solo sulla rete di casa.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="w" style="display:grid;gap:22px;justify-items:center">
+    <img src="img/logo.png" width="96" height="96" alt="" style="border-radius:24px">
+    <h2>Libera la tua TV stasera.</h2>
+    <div class="btns" style="justify-content:center">
+      <a class="btn p" href="https://tinyurl.com/Tv-liberata-pc">Programma per PC</a>
+      <a class="btn" href="https://tinyurl.com/tvliberata-telefono">App telefono</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="row">
+      <span class="brand" style="font-size:16px"><img src="img/logo.png" alt="" style="width:26px;height:26px">TV Liberata <span class="sig">· by Syntax</span></span>
+      <span><a href="https://github.com/turillo/tv-liberata-pubblico">GitHub</a></span>
+    </div>
+    <p><b style="color:var(--mute)">Grazie a</b>
+    <a href="https://github.com/Gathin23/cleanyourtv">cleanyourtv</a> di Gathin23 (MIT: il launcher di partenza e le liste di pulizia) ·
+    <a href="https://github.com/flyfishxu/Kadb">Kadb</a> (Apache 2.0) ·
+    <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0) ·
+    foto da <a href="https://unsplash.com">Unsplash</a>, <a href="https://commons.wikimedia.org">Wikimedia Commons</a> e Bing ·
+    idee da CleanMyTV, Clean Your TV app, TidyTV, Free My TV e Tellyscope ·
+    <a href="crediti.html">Tutti i crediti e le licenze</a></p>
+    <p>Progetto indipendente, non collegato ad Amazon, Google, Sony o altri produttori: i marchi appartengono ai rispettivi proprietari.</p>
+  </div>
+</footer>
+
+</body>
+</html>

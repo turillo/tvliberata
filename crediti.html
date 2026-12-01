@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TV Liberata · Crediti</title>
+<meta name="description" content="Progetti, librerie, fonti e licenze usati da TV Liberata.">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#120d0b;--bg2:#1b1411;--card:#211915;--line:#3a2c25;--fg:#f6eee9;--mute:#b5a59c;--dim:#7f6f66;--or:#ff7a45;--or2:#ffa47a;--r:18px;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--or2)}
+.w{max-width:900px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+nav{border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:800;font-size:19px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.kick{font:600 13px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+h1{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:14px 0 10px}
+h2{font-size:22px;font-weight:600;margin:42px 0 14px}
+.lead{color:var(--mute);font-size:18px;margin:0}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--mute);font-size:16px;overflow-wrap:anywhere}
+li b{color:var(--fg);font-weight:600}
+.lic{font:600 12px "JetBrains Mono",monospace;color:var(--or);white-space:nowrap}
+main{padding-block:56px 80px}
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="brand" href="./"><img src="img/logo.png" alt="">TV Liberata</a></div></nav>
+<main>
+<div class="w">
+<p class="kick">Grazie</p>
+<h1>Crediti e licenze</h1>
+<p class="lead">TV Liberata esiste grazie al lavoro di altri, condiviso con licenze libere. Qui c'è tutto quello che usiamo, da dove viene e con quale licenza.</p>
+
+<h2>Il progetto da cui nasce</h2>
+<ul>
+<li><b><a href="https://github.com/Gathin23/cleanyourtv">cleanyourtv</a></b> di Gathin23 <span class="lic">MIT</span><br>Il launcher di partenza dell'app per la TV, le liste di pulizia per modello (usate dal programma per PC e dall'app telefono) e le regole sui componenti di Android da non toccare.</li>
+</ul>
+
+<h2>Idee prese da altri progetti</h2>
+<ul>
+<li><b><a href="https://github.com/udhaykumarbala/cleanyourtv-app">Clean Your TV app</a></b> di udhaykumarbala <span class="lic">MIT</span><br>Il piano mostrato prima di agire, le categorie delle app, i livelli onesti e il guardiano della Home.</li>
+<li><b><a href="https://github.com/wingedpanther/cleanmytv">CleanMyTV</a></b> di wingedpanther <span class="lic">MIT</span><br>Comandi e telecomando dal PC, controlli dopo gli aggiornamenti.</li>
+<li><b><a href="https://github.com/jolan94/tidytv">TidyTV</a></b> di jolan94 <span class="lic">MIT</span><br>L'annulla scritto prima di agire e l'elenco dei componenti protetti.</li>
+<li><b><a href="https://github.com/simbasjungles/free-my-tv">Free My TV</a></b> di simbasjungles <span class="lic">MIT</span><br>Idee per una Home veloce e senza pubblicità, annullabile con un tasto.</li>
+<li><b><a href="https://github.com/man15h/tellyscope">Tellyscope</a></b> di man15h <span class="lic">GPL-3.0</span><br>Solo l'idea del telecomando sul telefono: nessuna riga di codice.</li>
+</ul>
+<p class="lead" style="font-size:15px;margin-top:10px">Da questi progetti abbiamo preso idee, non codice: il codice di TV Liberata è scritto da noi.</p>
+
+<h2>Librerie</h2>
+<ul>
+<li><b><a href="https://github.com/flyfishxu/Kadb">Kadb</a></b> di flyfishxu <span class="lic">Apache 2.0</span><br>Il collegamento ADB dell'app telefono.</li>
+<li><b><a href="https://github.com/Flyfish233/spake2-java">spake2-java</a></b> di Flyfish233 <span class="lic">GPL-3.0</span><br>L'abbinamento con codice di 6 cifre (dentro Kadb). Per questo l'APK dell'app telefono, nel suo insieme, è distribuito alle condizioni della GPL-3.0; il suo codice sorgente è pubblico.</li>
+<li><b><a href="https://www.bouncycastle.org/">Bouncy Castle</a></b> <span class="lic">MIT</span><br>Crittografia per il collegamento sicuro con la TV (app telefono).</li>
+<li><b><a href="https://developer.android.com/jetpack/androidx">AndroidX</a></b>, <b><a href="https://developer.android.com/jetpack/compose">Jetpack Compose</a></b>, <b><a href="https://kotlinlang.org/">Kotlin</a></b>, <b><a href="https://square.github.io/okio/">Okio</a></b> <span class="lic">Apache 2.0</span><br>Le basi delle app per la TV e per il telefono.</li>
+<li><b><a href="https://developer.android.com/tools/releases/platform-tools">Android SDK Platform-Tools</a></b> (ADB) di Google<br>Scaricati dal sito di Google dal programma per PC, con la loro licenza.</li>
+</ul>
+
+<h2>Fonti di dati e foto</h2>
+<ul>
+<li><b><a href="https://open-meteo.com/">Open-Meteo</a></b> <span class="lic">CC BY 4.0</span><br>Il meteo della Home.</li>
+<li><b><a href="https://www.ansa.it/">ANSA</a></b><br>I titoli della riga delle notizie (se la accendi), con il link alla fonte.</li>
+<li><b><a href="https://unsplash.com/">Unsplash</a></b> <span class="lic">Licenza Unsplash</span><br>Foto degli sfondi, con il nome dell'autore.</li>
+<li><b><a href="https://commons.wikimedia.org/">Wikimedia Commons</a></b> <span class="lic">licenza di ogni foto</span><br>Foto degli sfondi, con autore e licenza mostrati sotto la foto.</li>
+<li><b>Bing</b> di Microsoft<br>La foto del giorno, usata come sfondo personale; i diritti restano ai rispettivi autori.</li>
+</ul>
+
+<h2>App del catalogo</h2>
+<ul>
+<li><b><a href="https://github.com/theothernt/AerialViews">Aerial Views</a></b> <span class="lic">GPL-3.0</span> · <b><a href="https://www.videolan.org/">VLC</a></b> <span class="lic">GPL-2.0</span> · <b><a href="https://github.com/yuliskov/SmartTube">SmartTube</a></b> <span class="lic">MIT</span> · <b><a href="https://www.retroarch.com/">RetroArch</a></b> <span class="lic">GPL-3.0</span> · <b><a href="https://github.com/moonlight-stream/moonlight-android">Moonlight</a></b> <span class="lic">GPL-3.0</span> · <b><a href="https://github.com/truefedex/tv-bro">TV Bro</a></b> e le altre app del catalogo<br>Sono dei rispettivi autori: TV Liberata le scarica dalle loro fonti ufficiali e le installa così come sono.</li>
+</ul>
+
+<h2>Caratteri</h2>
+<ul>
+<li><b><a href="https://fonts.google.com/specimen/Outfit">Outfit</a></b> e <b><a href="https://fonts.google.com/specimen/JetBrains+Mono">JetBrains Mono</a></b> <span class="lic">SIL OFL 1.1</span><br>Outfit è anche il carattere dell'app per la TV.</li>
+</ul>
+
+<h2>Marchi</h2>
+<ul>
+<li>"Fire TV" è un marchio di Amazon; "Android TV" e "Google TV" sono marchi di Google; gli altri nomi appartengono ai rispettivi proprietari. TV Liberata è un progetto indipendente, non collegato a nessuno di loro.</li>
+</ul>
+</div>
+</main>
+<footer><div class="w"><a href="./" style="color:var(--mute)">← Torna a TV Liberata</a> · Il codice di TV Liberata è rilasciato con licenza MIT.</div></footer>
+</body>
+</html>
